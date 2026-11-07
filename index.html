@@ -1,845 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sinem Burcu KARA - Portfolio</title>
-
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinem Burcu Kara — Game Developer</title>
+  <meta name="description" content="Sinem Burcu Kara — Unity game developer. Browse my game library, watch the gameplay, fix some bugs.">
+  <!-- Link preview for LinkedIn, WhatsApp, X... (image URL must be absolute) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sinem Burcu Kara — Unity Game Developer">
+  <meta property="og:description" content="18 games built in Unity. Browse my game library, watch the gameplay and meet the developer.">
+  <meta property="og:url" content="https://sinemburcukaraa.github.io/">
+  <meta property="og:image" content="https://sinemburcukaraa.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/portrait-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
-
 <body>
 
-  <!--
-    - #MAIN
-  -->
+  <!-- Boot screen -->
+  <div class="boot" id="boot" role="dialog" aria-label="Start screen">
+    <div class="boot-inner">
+      <p class="boot-studio">a game developer portfolio</p>
+      <h1 class="boot-title">SINEM<br>BURCU KARA</h1>
+      <button class="boot-start" id="bootStart">▶ PRESS START</button>
+      <p class="boot-hint">Enter · Space · Click</p>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <header class="hud" id="hud">
+    <a class="hud-player" href="#library" aria-label="Back to game library">
+      <img src="assets/portrait-crt-sm.jpg" alt="" width="36" height="36">
+      <span class="hud-lvl">LV <b id="lvl">1</b></span>
+    </a>
+    <div class="hud-xp" title="Experience">
+      <div class="hud-xp-bar"><span id="xpFill"></span></div>
+      <small><b id="xpText">0</b> XP</small>
+    </div>
+    <nav class="hud-nav" aria-label="Sections">
+      <a href="#library">Library</a>
+      <a href="#profile">Profile</a>
+      <a href="#quests">Quests</a>
+      <a href="#trophies">Trophies</a>
+      <a href="#channel">Channel</a>
+      <a href="#party">Contact</a>
+    </nav>
+    <button class="hud-btn" id="trophyBtn" aria-label="Achievements">🏆 <b id="achCount">0</b>/<span id="achTotal">0</span></button>
+    <button class="hud-btn" id="soundBtn" aria-label="Toggle sound" aria-pressed="false">🔇</button>
+  </header>
 
   <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/avatar-3.png" alt="Sinem Burcu KARA" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Sinem Burcu KARA">Sinem Burcu KARA</h1>
-
-          <p class="title">Game Developer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:sinemburcukara01@gmail.com" class="contact-link">sinemburcukara01@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="2000-07-24">July 24, 2000</time>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://github.com/sinemburcukaraa" class="social-link" target="_blank">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://play.google.com/store/apps/developer?id=Burcu+Kara&hl=tr" class="social-link" target="_blank">
-              <ion-icon name="logo-google-playstore"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/sinem-burcu-kara-b5654720a/" class="social-link" target="_blank">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.instagram.com/codeburcu/" class="social-link" target="_blank">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.tiktok.com/@codeburcu" class="social-link" target="_blank">
-              <ion-icon name="logo-tiktok"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I'm a Computer Engineering graduate and a Unity Game Developer. I build 2D and 3D projects in Unity with C#, focusing on clean, maintainable code and runtime performance optimization.
-          </p>
-
-          <p>
-            I enjoy working on game mechanics, organizing systems, and turning ideas into playable experiences. I approach development with a practical mindset and pay attention to making my code clean and easy to maintain.
-          </p>
-
-          <p>
-            I aim to keep improving my craft and contribute to game projects with solid and reliable work.
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg"
-                alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Unity Engine</h4>
-
-                <p class="service-item-text">
-                  5 years with Unity — clean code, prototyping, systems programming, and performance optimization for mobile & PC.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">2D Art & Pixel Art</h4>
-
-                <p class="service-item-text">
-                  Skilled in creating 2D characters, backgrounds, and sprite animations using Aseprite and Photoshop; proficient in pixel art and game graphics.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">C# Programming</h4>
-
-                <p class="service-item-text">
-                  C# for Unity — architecture, editor tooling, scripting patterns, and performance-critical code.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Content Creation</h4>
-
-                <p class="service-item-text">
-                  I share my game development journey and behind-the-scenes content on social media.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Ahi Evran University</h4>
-
-              <span>2019 — 2023</span>
-
-              <p class="timeline-text">
-                Computer Engineering - Gained a solid foundation in programming, data structures, and software engineering. Started exploring game development during university and developed multiple projects using Unity and C#.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">UDO GAMES — Game Developer Intern</h4>
-
-              <span>2023 — 2024</span>
-
-              <p class="timeline-text">
-                Applied clean code principles to improve readability and maintainability. Experienced in profiling, identifying performance bottlenecks, and implementing optimization techniques in C# projects. Collaborated on refactors to enhance performance and stability.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">IMAGINITE STUDIO — Game Developer Intern</h4>
-
-              <span>2022 — 2023</span>
-
-              <p class="timeline-text">
-                Actively participated in various stages of the game development lifecycle, including design, prototyping, and testing. Gained hands-on experience with Unity and C#, contributed to core systems and feature implementation, and supported the team with QA, bug tracking, and publishing workflows.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Certifications</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Unity Junior Programmer Pathway</h4>
-
-              <span>Unity Learn</span>
-
-              <p class="timeline-text">
-                Completed comprehensive training in Unity game development fundamentals and C# programming.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Educational Games with Unity</h4>
-
-              <span>BTK Academy</span>
-
-              <p class="timeline-text">
-                Specialized training in creating educational game experiences using Unity engine.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Version Control: Git and GitHub</h4>
-
-              <span>BTK Academy</span>
-
-              <p class="timeline-text">
-                Learned essential version control practices and collaborative development workflows.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Unity Engine (2D & 3D)</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">C# Programming</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Git</h5>
-                <data value="100">100%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">OOP</h5>
-                <data value="65">65%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 65%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Optimization</h5>
-                <data value="65">65%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 65%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Game Development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Game Development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-15a6FV56MQCgdL5-O4MINCVBgKx5HdXu1">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=15a6FV56MQCgdL5-O4MINCVBgKx5HdXu1&sz=w1000" alt="Shot Boys" loading="lazy">
-                </figure>
-                <h3 class="project-title">Shot Boys</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-19uAs0Z79P2ayQqxl9vlpjzpiYSGKcxDf">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=19uAs0Z79P2ayQqxl9vlpjzpiYSGKcxDf&sz=w1000" alt="Match Sweeper" loading="lazy">
-                </figure>
-                <h3 class="project-title">Match Sweeper</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1F-HgRGzq9Hgza11XacCTCEyBHWPhd_-E">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1F-HgRGzq9Hgza11XacCTCEyBHWPhd_-E&sz=w1000" alt="True Shot" loading="lazy">
-                </figure>
-                <h3 class="project-title">True Shot</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1NJQUefcA7uf1GDRrSeQjIz-XYcyp76O9">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1NJQUefcA7uf1GDRrSeQjIz-XYcyp76O9&sz=w1000" alt="Car Parking" loading="lazy">
-                </figure>
-                <h3 class="project-title">Car Parking</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1RYodmlHn4l98DR8yP8Uir4M3Wy-aI7LJ">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1RYodmlHn4l98DR8yP8Uir4M3Wy-aI7LJ&sz=w1000" alt="Tile Match" loading="lazy">
-                </figure>
-                <h3 class="project-title">Tile Match</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1VBrpvWGGXCpiVDaXpovPE8o2IiOrGi44">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1VBrpvWGGXCpiVDaXpovPE8o2IiOrGi44&sz=w1000" alt="Multiplayer Car Racing" loading="lazy">
-                </figure>
-                <h3 class="project-title">Multiplayer Car Racing</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1W28qgABCqEgVjjQdXfCBjaju9iJ2zpyH">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1W28qgABCqEgVjjQdXfCBjaju9iJ2zpyH&sz=w1000" alt="Bottle Mismatch" loading="lazy">
-                </figure>
-                <h3 class="project-title">Bottle Mismatch</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1W4daTFmHgcAjK6IO_MBmfJm_kqhE9ULt">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1W4daTFmHgcAjK6IO_MBmfJm_kqhE9ULt&sz=w1000" alt="Cargo Master" loading="lazy">
-                </figure>
-                <h3 class="project-title">Cargo Master</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1XShSz9T1wfbquNbo3jtsL-06WWeDeU7O">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1XShSz9T1wfbquNbo3jtsL-06WWeDeU7O&sz=w1000" alt="Medieval Defence" loading="lazy">
-                </figure>
-                <h3 class="project-title">Medieval Defence</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1bMMOoqLx419obw1gRUNHwxlLRpxYYx_z">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1bMMOoqLx419obw1gRUNHwxlLRpxYYx_z&sz=w1000" alt="Questions Land" loading="lazy">
-                </figure>
-                <h3 class="project-title">Questions Land</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1dDaNcNV24q_aufULiMorPXNZB_XT32nh">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1dDaNcNV24q_aufULiMorPXNZB_XT32nh&sz=w1000" alt="Pizza House" loading="lazy">
-                </figure>
-                <h3 class="project-title">Pizza House</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1fcvR4NywbNsx6S3_JSUKibgbHXUbIs4W">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1fcvR4NywbNsx6S3_JSUKibgbHXUbIs4W&sz=w1000" alt="Cube Surfer" loading="lazy">
-                </figure>
-                <h3 class="project-title">Cube Surfer</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1jAt_1kA6j9aHPOvkqlRqc33Kn4izicCL">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1jAt_1kA6j9aHPOvkqlRqc33Kn4izicCL&sz=w1000" alt="Sruubby Dubby Saga" loading="lazy">
-                </figure>
-                <h3 class="project-title">Sruubby Dubby Saga</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1k1h2na5vLkJoAawLF-2ksExZrv_V1RfM">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1k1h2na5vLkJoAawLF-2ksExZrv_V1RfM&sz=w1000" alt="Map Rush" loading="lazy">
-                </figure>
-                <h3 class="project-title">Map Rush</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1wWlxISEquSNONs7qYQ7lzQ-LP0Im5xsI">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1wWlxISEquSNONs7qYQ7lzQ-LP0Im5xsI&sz=w1000" alt="Slice The Target" loading="lazy">
-                </figure>
-                <h3 class="project-title">Slice The Target</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1xQ_sojbrsefGUCN6ITOxN70kv1Zf5nGa">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1xQ_sojbrsefGUCN6ITOxN70kv1Zf5nGa&sz=w1000" alt="Home Design - Grid System" loading="lazy">
-                </figure>
-                <h3 class="project-title">Home Design - Grid System</h3>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="game development">
-              <a href="#" data-video-id="gdrive-1yT9xUi_4IeyLKqvToWLxi1Yc1TJAGc8N">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="https://drive.google.com/thumbnail?id=1yT9xUi_4IeyLKqvToWLxi1Yc1TJAGc8N&sz=w1000" alt="Collect The Laundry" loading="lazy">
-                </figure>
-                <h3 class="project-title">Collect The Laundry</h3>
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-      <!--
-        - #VIDEO MODAL
-      -->
-
-      <div class="video-modal" data-video-modal>
-        <div class="video-modal-overlay" data-video-overlay></div>
-        <div class="video-modal-content">
-          <button class="video-close-btn" data-video-close>
-            <ion-icon name="close-outline"></ion-icon>
-          </button>
-          <div class="video-wrapper">
-            <iframe data-video-iframe src="" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+    <!-- Launcher / game library -->
+    <section class="launcher" id="library" data-section aria-label="Game library">
+      <div class="stage" id="stage">
+        <div class="stage-bg" id="stageBg"></div>
+        <div class="stage-fade"></div>
+        <canvas id="world" aria-hidden="true"></canvas>
+        <span class="live-tag" id="liveTag"><b></b>GAMEPLAY</span>
+        <div class="player" id="player">
+          <div class="player-screen">
+            <video id="playerVideo" controls playsinline preload="none"></video>
+            <button class="player-close" id="playerClose">✕ BACK</button>
           </div>
         </div>
       </div>
 
+      <div class="game-hero" id="gameHero" aria-live="polite">
+        <p class="kicker" id="gKicker"></p>
+        <h1 class="game-title" id="gTitle"></h1>
+        <div class="tags" id="gTags"></div>
+        <p class="game-desc" id="gDesc"></p>
+        <div class="game-btns">
+          <button class="btn btn-play" id="gTrailer">▶ WATCH TRAILER</button>
+          <a class="btn btn-alt" id="gStore" target="_blank" rel="noopener">GOOGLE PLAY ↗</a>
+          <a class="btn btn-alt" id="gCode" target="_blank" rel="noopener" hidden>SOURCE CODE ↗</a>
+        </div>
+      </div>
 
+      <aside class="game-info" id="gInfo">
+        <h3>GAME INFO</h3>
+        <dl id="gRows"></dl>
+        <ul id="gFeats"></ul>
+      </aside>
 
+      <div class="rail-wrap">
+        <div class="rail-head">
+          <h2>MY LIBRARY · <span id="gameCount"></span> GAMES</h2>
+          <div class="filters" id="filters" role="tablist" aria-label="Filter by genre"></div>
+        </div>
+        <div class="rail" id="rail" role="listbox" aria-label="Games"></div>
+        <p class="rail-hint"><span class="keys"><kbd>←</kbd> <kbd>→</kbd> browse · <kbd>Enter</kbd> play · <kbd>Esc</kbd> back · </span>🐞 <b id="bugCount">0</b> bugs fixed</p>
+      </div>
+    </section>
 
+    <!-- Profile -->
+    <section class="sec" id="profile" data-section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>Player Profile</h2></div>
+      <div class="profile">
+        <div class="char-card reveal">
+          <div class="char-portrait"><img src="assets/portrait-crt.jpg" alt="Sinem Burcu Kara"></div>
+          <h3 id="charName"></h3>
+          <p class="char-class">Class: <b>Unity Developer</b></p>
+          <dl class="char-stats" id="stats"></dl>
+          <a class="btn btn-alt cv-btn" id="cvBtn" hidden download></a>
+        </div>
+        <div class="profile-body reveal">
+          <div class="dialog" id="bio"></div>
+          <h3 class="sub">Abilities</h3>
+          <div class="abilities" id="abilities"></div>
+          <h3 class="sub">Inventory <small>— the tools I bring to a project</small></h3>
+          <div class="inventory" id="inventory"></div>
+        </div>
+      </div>
+    </section>
 
-      <!--
-        - #CONTACT
-      -->
+    <!-- Quests -->
+    <section class="sec" id="quests" data-section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>Quest Log</h2></div>
+      <div class="quests" id="questList"></div>
+    </section>
 
-      <article class="contact" data-page="contact">
+    <!-- Trophies -->
+    <section class="sec" id="trophies" data-section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>Trophy Room</h2></div>
+      <h3 class="sub">Certifications</h3>
+      <div class="certs" id="certs"></div>
+    </section>
 
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
+    <!-- Content creator -->
+    <section class="sec channel" id="channel" data-section>
+      <div class="sec-head"><span class="sec-num">04</span><h2>On Air</h2><span class="on-air"><b></b>LIVE</span></div>
+      <p class="sec-lead" id="chLead"></p>
+      <dl class="ch-stats" id="chStats"></dl>
+      <div class="ch-switch" id="chSwitch" role="tablist" aria-label="Platform"></div>
+      <!-- The video panel is an old CRT TV: switching platforms changes the channel -->
+      <div class="tv" id="chPanel" role="tabpanel">
+        <div class="screen">
+          <div class="osd" aria-hidden="true">CH <span id="chNo"></span><small id="chName"></small></div>
+          <div class="ch-head">
+            <img src="assets/portrait-crt-sm.jpg" alt="" width="52" height="52">
+            <div class="ch-who"><b id="chHandle"></b><span id="chCount"></span></div>
+            <button class="dice-btn" id="chDice"><span class="die" id="chDiceFace"></span>ROLL A RANDOM VIDEO</button>
+            <a class="ch-open" id="chOpen" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="feed-wrap" id="chWrap">
+            <div class="ch-feed" id="chFeed"></div>
+            <div class="noise" aria-hidden="true"><div class="bigosd">CH <span id="chBigNo"></span><small id="chBigName"></small></div></div>
+            <div class="roll-fx" id="chFx" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="knobs" aria-hidden="true">
+          <span class="led"></span>
+          <div class="knob" id="chKnob"></div><label>CHANNEL</label>
+          <div class="knob k2"></div><label>VOLUME</label>
+          <div class="chbtn"><button id="chUp" tabindex="-1">▲</button><small>CH <span id="chBtnNo"></span></small><button id="chDown" tabindex="-1">▼</button></div>
+          <div class="grille"></div>
+        </div>
+      </div>
+    </section>
 
-        <section class="contact-form">
+    <!-- Site achievements -->
+    <section class="sec" id="achievements" data-section>
+      <div class="sec-head"><span class="sec-num">05</span><h2>Achievements</h2></div>
+      <p class="sec-lead">Little secrets hidden around the site. Can you unlock them all?</p>
+      <div class="achievements" id="achGrid"></div>
+    </section>
 
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="https://formsubmit.co/sinemburcukara01@gmail.com" method="POST" class="form" data-form>
-
-            <!-- FormSubmit Configuration -->
-            <input type="hidden" name="_subject" value="New Contact Form Submission">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-
-            <div class="input-wrapper">
-              <input type="text" name="name" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
-    </div>
-
+    <!-- Contact -->
+    <section class="sec party" id="party" data-section>
+      <div class="sec-head"><span class="sec-num">06</span><h2>Join My Party</h2></div>
+      <p class="sec-lead">Looking for a Unity developer for your team? Send me an invite.</p>
+      <button class="big-btn" id="copyEmail"><span id="emailText"></span><small>click to copy</small></button>
+      <div class="links" id="links"></div>
+    </section>
   </main>
 
+  <footer class="credits">
+    <p>THANKS FOR PLAYING</p>
+    <p class="credits-small">Designed &amp; built by Sinem Burcu Kara · © <span id="year"></span></p>
+    <a href="#library" class="continue">INSERT COIN TO CONTINUE ↑</a>
+  </footer>
 
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="data.js?v=40"></script>
+  <script src="icons.js?v=40"></script>
+  <script src="main.js?v=40"></script>
 </body>
-
 </html>
